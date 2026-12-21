@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Apply by email</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<p>Opening Gmail…</p>
+<p><a id="m" href="#">Tap here if it doesn't open</a></p>
+<script>
+var to = "hrsupport@naafcopharma.com";
+var subject = "Application for Job Title";
+var s = encodeURIComponent(subject);
+var ua = navigator.userAgent;
+var url;
+if (/Android/i.test(ua)) {
+  url = "intent://compose?to=" + to + "&subject=" + s +
+        "#Intent;scheme=mailto;package=com.google.android.gm;" +
+        "S.browser_fallback_url=" + encodeURIComponent("mailto:" + to + "?subject=" + s) + ";end";
+  url = "mailto:" + to + "?subject=" + s; // Android: mailto opens Gmail (default app)
+} else if (/iPhone|iPad/i.test(ua)) {
+  url = "googlegmail://co?to=" + to + "&subject=" + s;
+  setTimeout(function(){ location.href = "mailto:" + to + "?subject=" + s; }, 1500);
+} else {
+  url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + s;
+}
+document.getElementById("m").href = url;
+location.href = url;
+</script>
+</body></html>
